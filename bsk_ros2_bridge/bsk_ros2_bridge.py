@@ -602,6 +602,10 @@ class BskRosBridge(Node):
             self.destroy_timer(self.clock_timer)
             self.clock_timer = None
         
+        # Workers must stop using their sockets before the main thread closes them.
+        self.listener_thread.join()
+        self.heartbeat_thread.join()
+
         # Close ZMQ sockets
         try:
             for socket in [self.sub_socket, self.pub_socket, self.heartbeat_pub]:
@@ -610,11 +614,6 @@ class BskRosBridge(Node):
             self.zmq_context.term()
         except Exception:
             pass
-        
-        # Wait for background threads
-        for thread in [self.listener_thread, self.heartbeat_thread]:
-            if thread.is_alive():
-                thread.join(timeout=1.0)
         
         super().destroy_node()
 
