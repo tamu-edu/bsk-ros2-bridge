@@ -6,11 +6,10 @@
   <maintainer email="eliaskra@kth.se">Elias Krantz</maintainer>
   <license>BSD-3</license>
 
-  <buildtool_depend>ament_python</buildtool_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>bsk_msgs</exec_depend>
-  <exec_depend>pyzmq</exec_depend>
+  <exec_depend>python3-zmq</exec_depend>
   <exec_depend>python3-orjson</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
